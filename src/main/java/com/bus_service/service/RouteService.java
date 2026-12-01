@@ -29,6 +29,12 @@ public class RouteService {
                 savedRoute.getDestination()
         );
     }
+    public Route getRouteById(Long id) {
+
+        return routeRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Route not found"));
+    }
 
     public List<Route> getAllRoutes(){
         return routeRepository.findAll();

@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 
+
 @RestController
 @RequestMapping("/api/routes")
 public class RouteController {
@@ -43,4 +44,16 @@ public class RouteController {
                 routeService.getAllRoutes()
         );
     }
+    @GetMapping("/{id}")
+    public ApiResponse<Route> getRouteById(
+            @PathVariable Long id
+    ) {
+
+        return new ApiResponse<>(
+                true,
+                "Route fetched successfully",
+                routeService.getRouteById(id)
+        );
+    }
+
 }
